@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solstice Events Tech Summit 2026 — Check-in</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="kiosk-toggle" id="kioskToggleBar">
+        <span class="kiosk-icon">💻</span>
+        <span>Exist Kiosk</span>
+        <label class="switch">
+            <input type="checkbox" id="kioskToggle" checked>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <button class="back-to-menu" id="backToMenuBtn" hidden>
+        <span class="back-arrow">←</span> Back to Menu
+    </button>
+
+    <main class="card">
+
+        <header class="event-header">
+            <div class="brand">
+                <div class="logo-wrap">
+                    <img src="logo.png" alt="Solstice Events logo" class="logo-spin">
+                </div>
+                <div class="brand-text">
+                    <h1>SOLSTICE EVENTS</h1>
+                    <h2>TECH SUMMIT 2026</h2>
+                </div>
+            </div>
+            <div class="event-meta">
+                <span>📅 Nov 20–22, 2026</span>
+                <span class="divider">|</span>
+                <span>📍 Lagos, Nigeria</span>
+            </div>
+        </header>
+
+        <section class="intro">
+            <h3>Session Check-in</h3>
+            <p>Please check-in by using any of the options below to get access to sessions &amp; event resources</p>
+        </section>
+
+        <div class="welcome-animated" id="welcomeText" aria-live="polite"></div>
+
+        <!-- ===================== MENU VIEW ===================== -->
+        <div id="menuView">
+
+            <section class="session-bar">
+                <div class="session-info">
+                    <div class="session-icon">👤</div>
+                    <div>
+                        <div class="session-title">Keynote</div>
+                        <div class="session-time">10:00 AM – 11:30 AM &nbsp;•&nbsp; Main Auditorium</div>
+                    </div>
+                </div>
+                <button class="btn-change">Change Session</button>
+            </section>
+
+            <section class="checkin-options" id="checkinOptions">
+
+                <div class="flip-scene" id="qrScene">
+                    <div class="flip-inner" id="qrFlipInner">
+
+                        <!-- QR FRONT -->
+                        <div class="flip-face flip-front" id="qrFrontFace">
+
+                            <div class="qr-wrap">
+                                <svg class="qr-icon" viewBox="0 0 100 140" width="72" height="100">
+                                    <rect x="18" y="10" width="64" height="110" rx="10" fill="none"
+                                        stroke="url(#qrGrad)" stroke-width="4" />
+
+                                    <rect x="30" y="30" width="16" height="16" fill="url(#qrGrad)" />
+
+                                    <rect x="54" y="30" width="16" height="16" fill="url(#qrGrad)" />
+
+                                    <rect x="30" y="54" width="16" height="16" fill="url(#qrGrad)" />
+
+                                    <rect x="54" y="54" width="16" height="16" fill="url(#qrGrad)" class="qr-blip" />
+
+                                    <line x1="18" y1="95" x2="82" y2="95" stroke="url(#qrGrad)" stroke-width="3"
+                                        class="qr-scanline" />
+
+                                    <defs>
+                                        <linearGradient id="qrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#ec4899" />
+                                            <stop offset="100%" stop-color="#a855f7" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+
+                            <h4>Check-in with QR Code</h4>
+                            <p>Scan your personal QR code<br>to check-in</p>
+
+                        </div>
+
+
+                        <!-- QR SCANNING BACK -->
+                        <div class="flip-face flip-back qr-scanner-face">
+
+                            <button class="back-btn" id="qrBackBtn" aria-label="Back">
+                                ←
+                            </button>
+
+                            <h4 class="form-title">Scan your QR Code</h4>
+
+                            <div class="scanner-frame">
+
+                                <div class="scanner-corner top-left"></div>
+                                <div class="scanner-corner top-right"></div>
+                                <div class="scanner-corner bottom-left"></div>
+                                <div class="scanner-corner bottom-right"></div>
+
+                                <div class="scanner-line"></div>
+
+                                <div class="scanner-qr-icon">
+                                    📱
+                                </div>
+
+                            </div>
+
+                            <p class="scanner-instruction">
+                                Position your QR code<br>
+                                inside the frame
+                            </p>
+
+                            <div class="scanner-status" id="scannerStatus">
+                                Waiting for QR code...
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="flip-scene" id="searchScene">
+                    <div class="flip-inner" id="searchFlipInner">
+                        <div class="flip-face flip-front" id="searchFrontFace">
+                            <div class="search-icon-wrap">
+                                <svg viewBox="0 0 100 100" width="72" height="72">
+                                    <defs>
+                                        <linearGradient id="searchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#38bdf8" />
+                                            <stop offset="100%" stop-color="#22d3ee" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="15" y="12" width="55" height="66" rx="6" fill="none"
+                                        stroke="url(#searchGrad)" stroke-width="4" />
+                                    <line x1="25" y1="30" x2="55" y2="30" stroke="url(#searchGrad)"
+                                        stroke-width="3.5" />
+                                    <line x1="25" y1="44" x2="55" y2="44" stroke="url(#searchGrad)"
+                                        stroke-width="3.5" />
+                                    <circle cx="63" cy="63" r="16" fill="none" stroke="url(#searchGrad)"
+                                        stroke-width="4" />
+                                    <line x1="74" y1="74" x2="88" y2="88" stroke="url(#searchGrad)" stroke-width="5"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                            <h4>Check-in with Search</h4>
+                            <p>Search by ticket ID <br> to check in</p>
+                        </div>
+
+                        <div class="flip-face flip-back">
+                            <button class="back-btn" id="backBtn" aria-label="Back">←</button>
+                            <h4 class="form-title">Find your ticket</h4>
+                            <form id="searchForm" class="search-form">
+                                <input type="text" id="searchInput" placeholder="Enter Ticket ID (e.g. A001)"
+                                    autocomplete="off">
+                                <button type="submit" class="btn-submit">Check In</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- ===================== PENDING VIEW ===================== -->
+        <div id="pendingView" class="pending-layout" hidden>
+
+            <div class="pending-card">
+                <div class="pending-avatar">
+                    <svg viewBox="0 0 100 100" width="56" height="56">
+                        <circle cx="50" cy="50" r="46" fill="none" stroke="url(#pendingGrad)" stroke-width="4" />
+                        <circle cx="50" cy="38" r="14" fill="none" stroke="url(#pendingGrad)" stroke-width="4" />
+                        <path d="M22 82 C22 62, 78 62, 78 82" fill="none" stroke="url(#pendingGrad)" stroke-width="4"
+                            stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="pendingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#a855f7" />
+                                <stop offset="100%" stop-color="#22d3ee" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <h3 class="pending-name" id="pendingName">JOHN DOE</h3>
+
+                <div class="pending-verified">
+                    <span class="check-badge">✓</span> QR VERIFIED
+                </div>
+
+                <hr class="pending-divider">
+
+                <div class="pending-printing">
+                    <span class="printer-icon">🖨️</span> PRINTING BADGE
+                </div>
+
+                <div class="progress-row">
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressFill">
+                            <span class="progress-percent" id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="dot-spinner">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <p class="pending-wait">Please wait...</p>
+            </div>
+
+            <div class="pending-side">
+
+                <!-- QR MINI CARD -->
+                <div class="mini-card">
+                    <svg viewBox="0 0 100 140" width="44" height="60">
+
+                        <defs>
+                            <linearGradient id="pendingQrGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ec4899" />
+                                <stop offset="100%" stop-color="#a855f7" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="18" y="10" width="64" height="110" rx="10" fill="none" stroke="url(#pendingQrGrad)"
+                            stroke-width="4" />
+
+                        <rect x="30" y="30" width="16" height="16" fill="url(#pendingQrGrad)" />
+
+                        <rect x="54" y="30" width="16" height="16" fill="url(#pendingQrGrad)" />
+
+                        <rect x="30" y="54" width="16" height="16" fill="url(#pendingQrGrad)" />
+
+                        <rect x="54" y="54" width="16" height="16" fill="url(#pendingQrGrad)" />
+
+                    </svg>
+
+                    <h4>Check-in with QR Code</h4>
+                    <p>Scan your personal QR code<br>to check-in</p>
+                </div>
+
+
+                <!-- SEARCH MINI CARD -->
+                <div class="mini-card">
+                    <svg viewBox="0 0 100 100" width="44" height="44">
+
+                        <defs>
+                            <linearGradient id="pendingSearchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8" />
+                                <stop offset="100%" stop-color="#22d3ee" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="15" y="12" width="55" height="66" rx="6" fill="none" stroke="url(#pendingSearchGrad)"
+                            stroke-width="4" />
+
+                        <line x1="25" y1="30" x2="55" y2="30" stroke="url(#pendingSearchGrad)" stroke-width="3.5" />
+
+                        <line x1="25" y1="44" x2="55" y2="44" stroke="url(#pendingSearchGrad)" stroke-width="3.5" />
+
+                        <circle cx="63" cy="63" r="16" fill="none" stroke="url(#pendingSearchGrad)" stroke-width="4" />
+
+                        <line x1="74" y1="74" x2="88" y2="88" stroke="url(#pendingSearchGrad)" stroke-width="5"
+                            stroke-linecap="round" />
+
+                    </svg>
+
+                    <h4>Check-in with Search</h4>
+                    <p>Search by name, email<br>or ticket ID</p>
+                </div>
+
+            </div>
+        </div>
+
+        </div>
+
+        <!-- ===================== SUCCESS VIEW ===================== -->
+        <div id="successView" class="result-layout" hidden>
+            <div class="result-card success-card">
+                <div class="confetti-field">
+                    <span class="confetti c1">✦</span>
+                    <span class="confetti c2">✧</span>
+                    <span class="confetti c3">✦</span>
+                    <span class="confetti c4">✧</span>
+                    <span class="confetti c5">✦</span>
+                    <span class="confetti c6">✧</span>
+                    <span class="confetti c7">✦</span>
+                    <span class="confetti c8">✧</span>
+                </div>
+
+                <div class="result-icon-ring success-ring">
+                    <svg viewBox="0 0 60 60" width="46" height="46">
+                        <polyline points="14,32 25,42 46,18" fill="none" stroke="#2dd4bf" stroke-width="5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <div class="result-label success-label">✨ SUCCESS ✨</div>
+                <h3 class="result-name" id="successName">JOHN DOE</h3>
+                <div class="result-sub success-sub">CHECKED IN</div>
+                <p class="result-message">Your badge is ready.</p>
+
+                <div class="ticket-icon success-ticket">
+                    <svg viewBox="0 0 100 60" width="70" height="42">
+                        <path d="M10 15 a5 5 0 000 10 v10 a5 5 0 000 10 h80 a5 5 0 000 -10 v-10 a5 5 0 000 -10 z"
+                            fill="none" stroke="#ec4899" stroke-width="3.5" />
+                        <path d="M50 15 l0 6 M50 27 l0 6 M50 39 l0 6" stroke="#ec4899" stroke-width="3"
+                            stroke-dasharray="3 3" />
+                        <polygon points="50,24 52,30 58,30 53,34 55,40 50,36 45,40 47,34 42,30 48,30" fill="#ec4899" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== DENIED VIEW ===================== -->
+        <div id="deniedView" class="result-layout" hidden>
+            <div class="result-card denied-card">
+                <div class="scatter-field">
+                    <span class="scatter s1">✕</span>
+                    <span class="scatter s2">•</span>
+                    <span class="scatter s3">✕</span>
+                    <span class="scatter s4">•</span>
+                    <span class="scatter s5">✕</span>
+                    <span class="scatter s6">•</span>
+                </div>
+
+                <div class="result-icon-ring denied-ring">
+                    <svg viewBox="0 0 60 60" width="46" height="46">
+                        <polygon points="30,8 55,50 5,50" fill="none" stroke="#fb3d6e" stroke-width="4"
+                            stroke-linejoin="round" />
+                        <line x1="30" y1="22" x2="30" y2="34" stroke="#fb3d6e" stroke-width="4"
+                            stroke-linecap="round" />
+                        <circle cx="30" cy="42" r="1.8" fill="#fb3d6e" />
+                    </svg>
+                </div>
+
+                <h3 class="result-label denied-label">ALREADY CHECKED IN</h3>
+                <div class="result-name" id="deniedName">JOHN DOE</div>
+                <hr class="result-divider">
+                <p class="result-message">Your badge has already<br>been printed.</p>
+                <hr class="result-divider">
+                <p class="result-message">No second badge<br>will be issued.</p>
+
+                <div class="ticket-icon denied-ticket">
+                    <svg viewBox="0 0 100 60" width="70" height="42">
+                        <path d="M10 15 a5 5 0 000 10 v10 a5 5 0 000 10 h80 a5 5 0 000 -10 v-10 a5 5 0 000 -10 z"
+                            fill="none" stroke="#fb3d6e" stroke-width="3.5" />
+                        <path d="M50 15 l0 6 M50 27 l0 6 M50 39 l0 6" stroke="#fb3d6e" stroke-width="3"
+                            stroke-dasharray="3 3" />
+                        <polygon points="50,24 52,30 58,30 53,34 55,40 50,36 45,40 47,34 42,30 48,30" fill="#fb3d6e" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- checkinStatus kept for any inline messages (e.g. retry notices) -->
+        <div id="checkinStatus" class="checkin-status" aria-live="polite"></div>
+
+        <footer class="page-footer">© Herthey22-Pod-5 Lab...</footer>
+
+    </main>
+    <script src="retry.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
