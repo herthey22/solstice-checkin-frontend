@@ -13,7 +13,7 @@
     <div class="bg-glow"></div>
 
     <div class="kiosk-toggle" id="kioskToggleBar">
-        <span class="kiosk-icon">💻</span>
+        <img src="icon-kiosk.png" alt="Kiosk" class="kiosk-icon-img">
         <span>Exist Kiosk</span>
         <label class="switch">
             <input type="checkbox" id="kioskToggle" checked>
@@ -115,16 +115,14 @@
 
                             <div class="scanner-frame">
 
+                                <div id="qrCameraView" class="qr-camera-view"></div>
+
                                 <div class="scanner-corner top-left"></div>
                                 <div class="scanner-corner top-right"></div>
                                 <div class="scanner-corner bottom-left"></div>
                                 <div class="scanner-corner bottom-right"></div>
 
                                 <div class="scanner-line"></div>
-
-                                <div class="scanner-qr-icon">
-                                    📱
-                                </div>
 
                             </div>
 
@@ -146,24 +144,7 @@
                     <div class="flip-inner" id="searchFlipInner">
                         <div class="flip-face flip-front" id="searchFrontFace">
                             <div class="search-icon-wrap">
-                                <svg viewBox="0 0 100 100" width="72" height="72">
-                                    <defs>
-                                        <linearGradient id="searchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                            <stop offset="0%" stop-color="#38bdf8" />
-                                            <stop offset="100%" stop-color="#22d3ee" />
-                                        </linearGradient>
-                                    </defs>
-                                    <rect x="15" y="12" width="55" height="66" rx="6" fill="none"
-                                        stroke="url(#searchGrad)" stroke-width="4" />
-                                    <line x1="25" y1="30" x2="55" y2="30" stroke="url(#searchGrad)"
-                                        stroke-width="3.5" />
-                                    <line x1="25" y1="44" x2="55" y2="44" stroke="url(#searchGrad)"
-                                        stroke-width="3.5" />
-                                    <circle cx="63" cy="63" r="16" fill="none" stroke="url(#searchGrad)"
-                                        stroke-width="4" />
-                                    <line x1="74" y1="74" x2="88" y2="88" stroke="url(#searchGrad)" stroke-width="5"
-                                        stroke-linecap="round" />
-                                </svg>
+                                <img src="icon-search.png" alt="Search" class="search-icon-img">
                             </div>
                             <h4>Check-in with Search</h4>
                             <p>Search by ticket ID <br> to check in</p>
@@ -264,28 +245,7 @@
 
                 <!-- SEARCH MINI CARD -->
                 <div class="mini-card">
-                    <svg viewBox="0 0 100 100" width="44" height="44">
-
-                        <defs>
-                            <linearGradient id="pendingSearchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#38bdf8" />
-                                <stop offset="100%" stop-color="#22d3ee" />
-                            </linearGradient>
-                        </defs>
-
-                        <rect x="15" y="12" width="55" height="66" rx="6" fill="none" stroke="url(#pendingSearchGrad)"
-                            stroke-width="4" />
-
-                        <line x1="25" y1="30" x2="55" y2="30" stroke="url(#pendingSearchGrad)" stroke-width="3.5" />
-
-                        <line x1="25" y1="44" x2="55" y2="44" stroke="url(#pendingSearchGrad)" stroke-width="3.5" />
-
-                        <circle cx="63" cy="63" r="16" fill="none" stroke="url(#pendingSearchGrad)" stroke-width="4" />
-
-                        <line x1="74" y1="74" x2="88" y2="88" stroke="url(#pendingSearchGrad)" stroke-width="5"
-                            stroke-linecap="round" />
-
-                    </svg>
+                    <img src="icon-search.png" alt="Search" class="mini-search-icon-img">
 
                     <h4>Check-in with Search</h4>
                     <p>Search by name, email<br>or ticket ID</p>
@@ -323,13 +283,7 @@
                 <p class="result-message">Your badge is ready.</p>
 
                 <div class="ticket-icon success-ticket">
-                    <svg viewBox="0 0 100 60" width="70" height="42">
-                        <path d="M10 15 a5 5 0 000 10 v10 a5 5 0 000 10 h80 a5 5 0 000 -10 v-10 a5 5 0 000 -10 z"
-                            fill="none" stroke="#ec4899" stroke-width="3.5" />
-                        <path d="M50 15 l0 6 M50 27 l0 6 M50 39 l0 6" stroke="#ec4899" stroke-width="3"
-                            stroke-dasharray="3 3" />
-                        <polygon points="50,24 52,30 58,30 53,34 55,40 50,36 45,40 47,34 42,30 48,30" fill="#ec4899" />
-                    </svg>
+                    <img src="badge-success.png" alt="Success badge" class="badge-img">
                 </div>
             </div>
         </div>
@@ -364,13 +318,7 @@
                 <p class="result-message">No second badge<br>will be issued.</p>
 
                 <div class="ticket-icon denied-ticket">
-                    <svg viewBox="0 0 100 60" width="70" height="42">
-                        <path d="M10 15 a5 5 0 000 10 v10 a5 5 0 000 10 h80 a5 5 0 000 -10 v-10 a5 5 0 000 -10 z"
-                            fill="none" stroke="#fb3d6e" stroke-width="3.5" />
-                        <path d="M50 15 l0 6 M50 27 l0 6 M50 39 l0 6" stroke="#fb3d6e" stroke-width="3"
-                            stroke-dasharray="3 3" />
-                        <polygon points="50,24 52,30 58,30 53,34 55,40 50,36 45,40 47,34 42,30 48,30" fill="#fb3d6e" />
-                    </svg>
+                    <img src="badge-denied.png" alt="Denied badge" class="badge-img">
                 </div>
             </div>
         </div>
@@ -381,6 +329,7 @@
         <footer class="page-footer">© Herthey22-Pod-5 Lab...</footer>
 
     </main>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script src="retry.js"></script>
     <script src="script.js"></script>
 </body>

@@ -153,21 +153,80 @@ if (backBtn) {
 }
 
 
-// ---------- 5. QR flip (visual only) ----------
+// ---------- 5. QR flip + real camera scanning ----------
 const qrScene = document.getElementById("qrScene");
 const qrFrontFace = document.getElementById("qrFrontFace");
 const qrBackBtn = document.getElementById("qrBackBtn");
 
+let html5QrCode = null;
+let scannerRunning = false;
+
+function startQrScanner() {
+    const scannerStatus = document.getElementById("scannerStatus");
+    if (scannerStatus) scannerStatus.textContent = "Waiting for QR code...";
+
+    if (typeof Html5Qrcode === "undefined") {
+        if (scannerStatus) scannerStatus.textContent = "Camera library failed to load.";
+        return;
+    }
+
+    html5QrCode = new Html5Qrcode("qrCameraView");
+
+    Html5Qrcode.getCameras().then(cameras => {
+        if (!cameras || cameras.length === 0) {
+            if (scannerStatus) scannerStatus.textContent = "No camera found on this device.";
+            return;
+        }
+
+        // Prefer a back/rear camera on phones if available.
+        const camera = cameras.find(c => /back|rear|environment/i.test(c.label)) || cameras[0];
+
+        html5QrCode.start(
+            camera.id,
+            { fps: 10, qrbox: { width: 130, height: 130 } },
+            (decodedText) => {
+                // A QR code was successfully read.
+                if (scannerStatus) scannerStatus.textContent = `Scanned: ${decodedText}`;
+                stopQrScanner();
+                qrScene.classList.remove("flipped");
+                handleCheckinAttempt(decodedText);
+            },
+            () => {
+                // Called continuously while no QR code is found in frame —
+                // intentionally left empty, this is normal/expected noise.
+            }
+        ).then(() => {
+            scannerRunning = true;
+        }).catch(() => {
+            if (scannerStatus) scannerStatus.textContent = "Unable to start camera.";
+        });
+
+    }).catch(() => {
+        if (scannerStatus) scannerStatus.textContent = "Camera permission denied or unavailable.";
+    });
+}
+
+function stopQrScanner() {
+    if (html5QrCode && scannerRunning) {
+        html5QrCode.stop().then(() => {
+            html5QrCode.clear();
+            scannerRunning = false;
+        }).catch(() => {
+            scannerRunning = false;
+        });
+    }
+}
+
 if (qrFrontFace) {
     qrFrontFace.addEventListener("click", () => {
         qrScene.classList.add("flipped");
-        const scannerStatus = document.getElementById("scannerStatus");
-        if (scannerStatus) scannerStatus.textContent = "Waiting for QR code...";
+        startQrScanner();
     });
 }
 if (qrBackBtn) {
     qrBackBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        stopQrScanner();
         qrScene.classList.remove("flipped");
     });
 }
@@ -254,4 +313,21 @@ async function pollUntilCheckedIn(attendeeId, name) {
     };
 
     poll();
+}
+
+
+// ---------- 7. Exit Kiosk toggle ----------
+// When toggled OFF: hide the whole card, show just the background image
+// (an idle/screensaver-style state). When toggled back ON: restore the card.
+const kioskToggleCheckbox = document.getElementById("kioskToggle");
+const mainCard = document.querySelector("main.card");
+
+if (kioskToggleCheckbox && mainCard) {
+    kioskToggleCheckbox.addEventListener("change", () => {
+        if (kioskToggleCheckbox.checked) {
+            mainCard.classList.remove("kiosk-hidden");
+        } else {
+            mainCard.classList.add("kiosk-hidden");
+        }
+    });
 }

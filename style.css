@@ -55,8 +55,10 @@ body {
     backdrop-filter: blur(6px);
 }
 
-.kiosk-icon {
-    font-size: 15px;
+.kiosk-icon-img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 .switch {
@@ -399,6 +401,13 @@ body {
     margin-bottom: 18px;
 }
 
+.search-icon-img {
+    width: 90px;
+    height: 100px;
+    /*object-fit: contain;*/
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.5));
+}
+
 
 /* ---------- QR SCANNER ---------- */
 
@@ -415,6 +424,24 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #000;
+}
+
+.qr-camera-view {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* html5-qrcode injects its own <video>/<canvas> inside #qrCameraView —
+   force it to fill the frame instead of using its default sizing. */
+.qr-camera-view video,
+.qr-camera-view canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
 }
 
 .scanner-qr-icon {
@@ -424,6 +451,7 @@ body {
 
 .scanner-corner {
     position: absolute;
+    z-index: 2;
     width: 28px;
     height: 28px;
     border-color: var(--pink);
@@ -456,6 +484,7 @@ body {
 
 .scanner-line {
     position: absolute;
+    z-index: 2;
     left: 10px;
     right: 10px;
     height: 2px;
@@ -859,6 +888,14 @@ body {
     filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.35));
 }
 
+.mini-search-icon-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.4));
+}
+
 .mini-card h4 {
     font-size: 14px;
     margin-bottom: 4px;
@@ -1041,12 +1078,26 @@ body {
     display: inline-flex;
 }
 
+.badge-img {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+}
+
 .success-ticket svg {
     filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.6));
 }
 
+.success-ticket .badge-img {
+    filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.55));
+}
+
 .denied-ticket svg {
     filter: drop-shadow(0 0 12px rgba(251, 61, 110, 0.6));
+}
+
+.denied-ticket .badge-img {
+    filter: drop-shadow(0 0 14px rgba(251, 61, 110, 0.6));
 }
 
 /* Confetti (success) — gentle upward drift + twinkle */
@@ -1277,4 +1328,18 @@ body {
     .btn-change {
         width: 100%;
     }
+}
+
+/* ---------- EXIT KIOSK TOGGLE ---------- */
+/* When toggled off, the card fades/hides so only the page background
+   image shows — an idle/screensaver-style state for the kiosk. */
+.kiosk-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.98);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card {
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
